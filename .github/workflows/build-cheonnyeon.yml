@@ -1,0 +1,78 @@
+name: Build Cheonnyeon Fullscreen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'docs/**'
+      - 'img/**'
+
+permissions:
+  contents: read
+
+env:
+  BUILD_CONFIGURATION: Release
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 6
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.202'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Conan and compatible CMake
+        shell: cmd
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install conan==1.59.0 cmake==3.24.3
+          conan --version
+          cmake --version
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+        with:
+          msbuild-architecture: x64
+
+      - name: Restore NuGet packages
+        shell: cmd
+        run: nuget restore Magpie.sln
+
+      - name: Install native dependencies
+        shell: cmd
+        working-directory: CONAN_INSTALL
+        run: ConanInstall.bat
+
+      - name: Build and publish
+        shell: cmd
+        working-directory: DEPLOY
+        run: Deploy.bat
+
+      - name: Add license and build note
+        shell: pwsh
+        run: |
+          Copy-Item LICENSE publish\LICENSE.txt -Force
+          @"
+          천년 한 서버 전체창
+          제작문의 카카오톡 cs1224
+          Based on Magpie by Liu Xu
+          Licensed under GNU GPL v3
+          "@ | Set-Content publish\NOTICE.txt -Encoding UTF8
+
+      - name: Upload Windows x64 package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cheonnyeon-Fullscreen-v0.9.1-x64
+          path: publish/**
+          if-no-files-found: error

@@ -1,0 +1,23 @@
+천년 한 서버 전체창 - GitHub 자동빌드 방법
+
+1. 이 압축을 풉니다.
+2. GitHub Desktop으로 만든 저장소 폴더 안에 이 압축의 내용 전체를 복사합니다.
+3. GitHub Desktop에서 Summary에 Initial source upload 입력
+4. Commit to main 클릭
+5. Push origin 클릭
+6. GitHub 웹사이트 저장소에서 Actions 탭 클릭
+7. Build Cheonnyeon Fullscreen 클릭
+8. Run workflow 클릭
+9. 초록 체크가 뜨면 실행 기록을 클릭
+10. 맨 아래 Artifacts의 Cheonnyeon-Fullscreen-v0.9.1-x64 다운로드
+
+적용 내용
+- 프로그램 표시명: 천년 한 서버 전체창
+- 제작문의: 카카오톡 cs1224
+- 원본 Magpie 기능과 업스케일 효과 유지
+- GitHub 빌드환경: Windows Server 2022 / VS2022 / Conan 1.59 / CMake 3.24.3
+- .NET UI는 self-contained single-file 게시
+
+중요
+Magpie Runtime DLL과 Effects 파일은 엔진 작동에 필요하므로 결과물 전체 폴더를 같이 사용해야 합니다.
+정보 화면과 LICENSE에는 Magpie 원저작자 및 GPL v3 표기가 유지됩니다.
